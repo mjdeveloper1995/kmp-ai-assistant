@@ -12,8 +12,8 @@ import io.ktor.http.isSuccess
 import io.ktor.utils.io.readLine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.FlowCollector
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.channels.ProducerScope
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.io.IOException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -27,6 +27,10 @@ internal val AiJson = Json { ignoreUnknownKeys = true }
  * POSTs a request and turns the Server-Sent Events response into [StreamEvent]s.
  * [onEvent] returns what to emit for each SSE event, or throws an [AiError].
  * A [StreamEvent.Done] from [onEvent] ends the stream early.
+ *
+ * This is a channelFlow, not a plain flow: Ktor may run the `execute` block in
+ * another coroutine (it does on Kotlin/Native), and a plain flow would then fail
+ * with a flow invariant violation.
  */
 internal fun HttpClient.sseStream(
     kind: ProviderKind,
@@ -34,7 +38,7 @@ internal fun HttpClient.sseStream(
     url: String,
     build: HttpRequestBuilder.() -> Unit,
     onEvent: (SseEvent) -> List<StreamEvent>,
-): Flow<StreamEvent> = flow {
+): Flow<StreamEvent> = channelFlow {
     try {
         preparePost(url, build).execute { response ->
             if (!response.status.isSuccess()) throw response.toAiError(kind, model)
@@ -47,7 +51,7 @@ internal fun HttpClient.sseStream(
             }
             parser.finish()?.let { if (emitAll(onEvent(it))) return@execute }
             // Stream ended without an explicit stop: treat what we have as complete.
-            emit(StreamEvent.Done(StopReason.Complete))
+            send(StreamEvent.Done(StopReason.Complete))
         }
     } catch (e: CancellationException) {
         throw e
@@ -61,9 +65,9 @@ internal fun HttpClient.sseStream(
 }
 
 /** Emits events; returns true once a Done has been emitted. */
-private suspend fun FlowCollector<StreamEvent>.emitAll(events: List<StreamEvent>): Boolean {
+private suspend fun ProducerScope<StreamEvent>.emitAll(events: List<StreamEvent>): Boolean {
     for (event in events) {
-        emit(event)
+        send(event)
         if (event is StreamEvent.Done) return true
     }
     return false
