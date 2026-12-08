@@ -55,7 +55,7 @@ class ListAndSettingsViewModelTest {
     }
 
     @Test
-    fun `settings save keys, models and theme`() = runTest {
+    fun `settings save keys models and theme`() = runTest {
         val vm = SettingsViewModel(settings, provider)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.state.collect {} }
 

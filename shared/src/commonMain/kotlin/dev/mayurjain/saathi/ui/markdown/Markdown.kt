@@ -160,8 +160,8 @@ object Inline {
     fun strip(text: String): String = parse(text).joinToString("") {
         when (it) {
             is MdSpan.Text -> it.text
-            is MdSpan.Bold -> it.text
-            is MdSpan.Italic -> it.text
+            is MdSpan.Bold -> strip(it.text)
+            is MdSpan.Italic -> strip(it.text)
             is MdSpan.Code -> it.text
             is MdSpan.Link -> it.text
         }

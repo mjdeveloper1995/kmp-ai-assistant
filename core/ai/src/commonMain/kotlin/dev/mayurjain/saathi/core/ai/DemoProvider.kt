@@ -56,7 +56,7 @@ class DemoProvider(private val tokenDelayMillis: Long = 18) : ChatProvider {
 
             ```kotlin
             viewModelScope.launch {
-                val user = repository.loadUser() // suspends, UI stays smooth
+                val user = repository.loadUser() // suspends
                 _state.value = UiState.Ready(user)
             }
             ```

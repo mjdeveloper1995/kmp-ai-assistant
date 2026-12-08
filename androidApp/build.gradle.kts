@@ -49,6 +49,7 @@ dependencies {
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
     testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.ext.junit)
     testImplementation(libs.compose.ui.test.junit4.android)
     debugImplementation(libs.compose.ui.test.manifest)
 }

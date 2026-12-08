@@ -46,7 +46,7 @@ class ChatViewModelTest {
     }
 
     @Test
-    fun `sending creates a chat, saves the question and streams the answer`() = runTest {
+    fun `sending creates a chat saves the question and streams the answer`() = runTest {
         val vm = viewModel()
         vm.onInputChange("Explain Kotlin coroutines like I'm new")
         vm.send()
@@ -177,7 +177,7 @@ class ChatViewModelTest {
     }
 
     @Test
-    fun `suggestion without action sends right away, with action waits for text`() = runTest {
+    fun `suggestion without action sends right away with action waits for text`() = runTest {
         val vm = viewModel()
         vm.onSuggestion("", SmartAction.Professional)
         assertEquals(SmartAction.Professional, vm.state.value.selectedAction)

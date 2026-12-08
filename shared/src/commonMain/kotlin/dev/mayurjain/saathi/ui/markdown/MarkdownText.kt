@@ -162,11 +162,17 @@ private fun highlight(code: String): AnnotatedString = buildAnnotatedString {
 }
 
 private fun inline(text: String, codeBg: Color, link: Color, cursor: Boolean): AnnotatedString = buildAnnotatedString {
-    for (span in Inline.parse(text)) {
+    appendSpans(Inline.parse(text), codeBg, link)
+    if (cursor) append(CURSOR)
+}
+
+/** Bold and italic text can hold code or links (`**`suspend` functions**`), so they are parsed again inside. */
+private fun AnnotatedString.Builder.appendSpans(spans: List<MdSpan>, codeBg: Color, link: Color) {
+    for (span in spans) {
         when (span) {
             is MdSpan.Text -> append(span.text)
-            is MdSpan.Bold -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(span.text) }
-            is MdSpan.Italic -> withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { append(span.text) }
+            is MdSpan.Bold -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { appendSpans(Inline.parse(span.text), codeBg, link) }
+            is MdSpan.Italic -> withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { appendSpans(Inline.parse(span.text), codeBg, link) }
             is MdSpan.Code -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = codeBg, fontSize = 14.sp)) {
                 append("\u2009${span.text}\u2009")
             }
@@ -175,7 +181,6 @@ private fun inline(text: String, codeBg: Color, link: Color, cursor: Boolean): A
             ) { append(span.text) }
         }
     }
-    if (cursor) append(CURSOR)
 }
 
 private const val CURSOR = " ▍"

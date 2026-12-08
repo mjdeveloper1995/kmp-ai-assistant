@@ -79,7 +79,7 @@ class ChatActions(
 fun ChatScreen(state: ChatUiState, actions: ChatActions, modifier: Modifier = Modifier) {
     val listState = rememberLazyListState()
     val lastText = state.messages.lastOrNull()?.text?.length ?: 0
-    LaunchedEffect(state.messages.size, lastText) {
+    LaunchedEffect(state.messages.size, lastText, state.isStreaming) {
         if (state.messages.isNotEmpty()) listState.scrollToItem(state.messages.lastIndex, Int.MAX_VALUE / 2)
     }
 

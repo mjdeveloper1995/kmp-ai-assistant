@@ -8,6 +8,9 @@ build/
 .externalNativeBuild
 .cxx
 .kotlin/
-xcuserdata/
+# iOS: the Xcode project is generated from iosApp/project.yml
 iosApp/*.xcodeproj/
+xcuserdata/
 *.xcworkspace/
+# Never commit keys
+secrets.properties

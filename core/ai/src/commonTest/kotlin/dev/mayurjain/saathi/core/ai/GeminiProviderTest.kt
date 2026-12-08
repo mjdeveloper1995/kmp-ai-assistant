@@ -22,14 +22,14 @@ class GeminiProviderTest {
     """.trimIndent()
 
     @Test
-    fun `streams text, skips thought parts and stops on STOP`() = runTest {
+    fun `streams text skips thought parts and stops on STOP`() = runTest {
         val events = GeminiProvider(RecordingClient { sse(stream) }.client).collect(request(ProviderKind.Gemini))
         assertEquals("Chai is life.", events.text())
         assertEquals(StreamEvent.Done(StopReason.Complete), events.last())
     }
 
     @Test
-    fun `builds the streaming url, key header and contents`() = runTest {
+    fun `builds the streaming url key header and contents`() = runTest {
         val http = RecordingClient { sse(stream) }
         GeminiProvider(http.client).collect(
             request(ProviderKind.Gemini, system = "Be kind", turns = arrayOf(ChatTurn(Role.User, "Hi"), ChatTurn(Role.Assistant, "Hello"))),

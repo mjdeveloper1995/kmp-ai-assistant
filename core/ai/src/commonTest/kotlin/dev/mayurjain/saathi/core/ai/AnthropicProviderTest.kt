@@ -51,7 +51,7 @@ class AnthropicProviderTest {
     }
 
     @Test
-    fun `sends key, version header and messages`() = runTest {
+    fun `sends key version header and messages`() = runTest {
         val http = RecordingClient { sse(stream) }
         AnthropicProvider(http.client).collect(
             request(

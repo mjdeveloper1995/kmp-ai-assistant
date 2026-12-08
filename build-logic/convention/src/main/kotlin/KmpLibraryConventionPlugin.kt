@@ -27,7 +27,7 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
 
             extensions.configure<KotlinMultiplatformAndroidLibraryTarget>("android") {
                 namespace = "dev.mayurjain.saathi" + path.replace(':', '.').replace('-', '_')
-                compileSdk = COMPILE_SDK
+                compileSdk { version = release(COMPILE_SDK) { minorApiLevel = 1 } }
                 minSdk = MIN_SDK
                 compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
                 withHostTest { }

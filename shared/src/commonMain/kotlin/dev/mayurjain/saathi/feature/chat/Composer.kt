@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -57,7 +59,12 @@ fun Composer(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 10.dp)) {
+        val chips = rememberLazyListState()
+        LaunchedEffect(selectedAction) {
+            selectedAction?.let { chips.animateScrollToItem(it.ordinal) }
+        }
         LazyRow(
+            state = chips,
             contentPadding = PaddingValues(horizontal = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {

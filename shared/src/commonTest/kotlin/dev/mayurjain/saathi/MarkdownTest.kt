@@ -49,7 +49,7 @@ class MarkdownTest {
     }
 
     @Test
-    fun `inline styles, code and links`() {
+    fun `inline styles code and links`() {
         assertEquals(
             listOf(
                 MdSpan.Bold("Bold"), MdSpan.Text(", "), MdSpan.Italic("italic"), MdSpan.Text(", "),
@@ -57,6 +57,12 @@ class MarkdownTest {
             ),
             Inline.parse("**Bold**, *italic*, `a**b` and [docs](https://kotlinlang.org)"),
         )
+    }
+
+    @Test
+    fun `bold can wrap inline code`() {
+        assertEquals(listOf(MdSpan.Bold("`suspend` functions"), MdSpan.Text(" pause")), Inline.parse("**`suspend` functions** pause"))
+        assertEquals("suspend functions pause", Inline.strip("**`suspend` functions** pause"))
     }
 
     @Test
