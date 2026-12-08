@@ -9,7 +9,7 @@ import io.ktor.client.statement.bodyAsChannel
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.isSuccess
-import io.ktor.utils.io.readUTF8Line
+import io.ktor.utils.io.readLine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
@@ -41,7 +41,7 @@ internal fun HttpClient.sseStream(
             val channel = response.bodyAsChannel()
             val parser = SseParser()
             while (true) {
-                val line = channel.readUTF8Line() ?: break
+                val line = channel.readLine() ?: break
                 val event = parser.feed(line) ?: continue
                 if (emitAll(onEvent(event))) return@execute
             }

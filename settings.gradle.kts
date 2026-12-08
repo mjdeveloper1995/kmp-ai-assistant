@@ -20,6 +20,6 @@ rootProject.name = "Saathi"
 
 include(":core:ai")
 include(":core:data")
-//include(":shared")
-//include(":androidApp")
-//include(":desktopApp")
+include(":shared")
+include(":androidApp")
+include(":desktopApp")
