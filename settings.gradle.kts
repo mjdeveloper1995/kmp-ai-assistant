@@ -19,7 +19,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "Saathi"
 
 include(":core:ai")
-//include(":core:data")
+include(":core:data")
 //include(":shared")
 //include(":androidApp")
 //include(":desktopApp")
